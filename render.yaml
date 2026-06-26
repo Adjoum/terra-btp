@@ -5,9 +5,11 @@ services:
   - type: web
     name: terra-btp-api
     runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile      # relatif à rootDir (backend/Dockerfile)
     plan: free
+
+    # Chemins relatifs à la RACINE du dépôt (sans ambiguïté).
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
 
     # On ne déploie QUE si backend/ change.
     buildFilter:
@@ -16,13 +18,20 @@ services:
       ignoredPaths:
         - frontend/**
 
-    # Persistance des médias (images d'œuvres + vidéos) entre les déploiements.
-    disk:
-      name: media
-      mountPath: /app/static
-      sizeGB: 1
+    # --- Persistance des médias (images d'œuvres + vidéos) ---------------
+    # ⚠️ Les disques Render ne sont PAS disponibles sur le plan gratuit.
+    # Pour activer la persistance : passe "plan: free" -> "plan: starter"
+    # (payant) et DÉCOMMENTE le bloc ci-dessous.
+    # Sinon (plan free), static/ est éphémère : utilise un stockage objet
+    # (Cloudinary/S3) pour conserver les médias.
+    #
+    # disk:
+    #   name: media
+    #   mountPath: /app/static
+    #   sizeGB: 1
 
     envVars:
+      # --- Secrets / spécifiques au déploiement (à saisir dans le dashboard)
       - key: DATABASE_URL          # Neon : postgresql+psycopg://...?sslmode=require
         sync: false
       - key: CORS_ORIGINS          # inclure l'URL Vercel du frontend
@@ -37,3 +46,21 @@ services:
         sync: false
       - key: PINECONE_API_KEY
         sync: false
+
+      # --- Non sensibles : valeurs par défaut (modifiables ici) ------------
+      - key: GROQ_MODEL
+        value: meta-llama/llama-4-scout-17b-16e-instruct
+      - key: PINECONE_INDEX
+        value: terrabtp-knowledge
+      - key: PINECONE_NAMESPACE
+        value: default
+      - key: PINECONE_EMBED_MODEL
+        value: multilingual-e5-large
+      - key: PINECONE_CLOUD
+        value: aws
+      - key: PINECONE_REGION
+        value: us-east-1
+      - key: PROJECT_NAME
+        value: TERRA BTP API
+      - key: ENVIRONMENT
+        value: production
