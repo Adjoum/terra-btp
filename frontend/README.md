@@ -98,4 +98,4 @@ prendre une photo). Réponses via Groq + contexte RAG Pinecone.
 ### Forum
 
 Publications, **commentaires récursifs imbriqués à l'infini** (réponses aux
-réponses), et **réactions emoji** via `emoji-picker-react` (catalogue complet).
+réponses), et **réactions emoji** via `emoji-picker-react` (catalogue complet) super!.
