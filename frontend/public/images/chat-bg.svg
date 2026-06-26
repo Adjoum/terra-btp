@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0D10"/>
+      <stop offset="0.55" stop-color="#0E1216"/>
+      <stop offset="1" stop-color="#14100C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.9">
+      <stop offset="0" stop-color="#EA580C" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#C2410C" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0B0D10" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="800" height="1100" fill="url(#sky)"/>
+  <rect width="800" height="1100" fill="url(#grid)"/>
+  <rect width="800" height="1100" fill="url(#glow)"/>
+
+  <!-- Silhouettes d'immeubles (bas) -->
+  <g fill="#0A0C0F" opacity="0.9">
+    <rect x="40" y="780" width="150" height="320"/>
+    <rect x="210" y="700" width="120" height="400"/>
+    <rect x="350" y="820" width="100" height="280"/>
+    <rect x="470" y="660" width="140" height="440"/>
+    <rect x="630" y="770" width="150" height="330"/>
+  </g>
+
+  <!-- Fenêtres (ambre très discret) -->
+  <g fill="#F59E0B" opacity="0.12">
+    <rect x="232" y="730" width="14" height="20"/>
+    <rect x="262" y="730" width="14" height="20"/>
+    <rect x="292" y="730" width="14" height="20"/>
+    <rect x="232" y="770" width="14" height="20"/>
+    <rect x="292" y="770" width="14" height="20"/>
+    <rect x="492" y="690" width="16" height="22"/>
+    <rect x="526" y="690" width="16" height="22"/>
+    <rect x="560" y="690" width="16" height="22"/>
+    <rect x="492" y="734" width="16" height="22"/>
+    <rect x="560" y="734" width="16" height="22"/>
+    <rect x="78" y="812" width="16" height="22"/>
+    <rect x="112" y="812" width="16" height="22"/>
+    <rect x="146" y="812" width="16" height="22"/>
+    <rect x="668" y="804" width="16" height="22"/>
+    <rect x="702" y="804" width="16" height="22"/>
+    <rect x="736" y="804" width="16" height="22"/>
+  </g>
+
+  <!-- Grue de chantier -->
+  <g stroke="#39424C" stroke-width="4" fill="none" opacity="0.55">
+    <line x1="150" y1="1100" x2="150" y2="300"/>
+    <line x1="120" y1="320" x2="560" y2="320"/>
+    <line x1="150" y1="300" x2="120" y2="320"/>
+    <line x1="150" y1="300" x2="560" y2="320"/>
+    <line x1="150" y1="300" x2="150" y2="260"/>
+    <line x1="150" y1="260" x2="120" y2="320"/>
+    <line x1="150" y1="260" x2="240" y2="318"/>
+    <line x1="500" y1="320" x2="500" y2="400"/>
+    <rect x="486" y="400" width="28" height="20" fill="#39424C"/>
+  </g>
+
+  <!-- Voile global pour garantir la lisibilité du texte -->
+  <rect width="800" height="1100" fill="#0B0D10" opacity="0.35"/>
+</svg>

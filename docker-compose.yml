@@ -1,0 +1,55 @@
+# Lance la stack en local :  docker compose up --build
+#
+# Le backend charge TOUTES ses variables depuis backend/.env (env_file).
+# Assure-toi que backend/.env existe (copie backend/.env.example si besoin).
+#
+# Par défaut on utilise le DATABASE_URL de ton .env (ex. Neon).
+# Pour un Postgres 100% local à la place, décommente le service "db" plus bas
+# et mets dans backend/.env :
+#   DATABASE_URL=postgresql+psycopg://terra:terra@db:5432/terrabtp
+
+services:
+  # --- Postgres local (OPTIONNEL) -----------------------------------------
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: terra
+  #     POSTGRES_PASSWORD: terra
+  #     POSTGRES_DB: terrabtp
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - dbdata:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U terra -d terrabtp"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 5
+
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env          # ← charge TOUTES tes variables backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - media:/app/static       # persistance des images d'œuvres + vidéos
+    # Décommente si tu actives le service db ci-dessus :
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # NEXT_PUBLIC_* est figé au build : URL de l'API vue par le navigateur.
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  media:
+  # dbdata:                     # ← décommente si tu actives le service db

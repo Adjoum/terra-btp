@@ -1,0 +1,123 @@
+# =========================================================
+#  TERRA BTP — .gitignore (racine du monorepo)
+# =========================================================
+
+# ----------------------- Secrets / env --------------------
+# On ignore les vrais .env, on GARDE les .env.example
+.env
+.env.local
+.env.*.local
+*/.env
+*/.env.local
+*/.env.*.local
+!**/.env.example
+
+# ----------------------- Node / Next.js (frontend) --------
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.swc/
+
+# Logs npm/yarn/pnpm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ----------------------- Python (backend) -----------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+.eggs/
+.Python
+build/
+develop-eggs/
+downloads/
+.installed.cfg
+*.manifest
+*.spec
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Tests / couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ----------------------- Médias uploadés ------------------
+# Fichiers générés à l'exécution : on ne versionne pas le contenu
+backend/static/uploads/*
+backend/static/videos/*
+!backend/static/uploads/.gitkeep
+!backend/static/videos/.gitkeep
+
+# Bases SQLite locales éventuelles
+*.sqlite3
+*.db
+
+# ----------------------- Docker ---------------------------
+# (les Dockerfiles et docker-compose.yml SONT versionnés)
+*.pid
+
+# ----------------------- IDE / éditeurs -------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ----------------------- OS --------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+EOF
+echo "--- aperçu ---"; head -20 .gitignore
+echo "..."; echo "Lignes totales: $(wc -l < .gitignore)"
+Sortie
+
+--- aperçu ---
+# =========================================================
+#  TERRA BTP — .gitignore (racine du monorepo)
+# =========================================================
+
+# ----------------------- Secrets / env --------------------
+# On ignore les vrais .env, on GARDE les .env.example
+.env
+.env.local
+.env.*.local
+*/.env
+*/.env.local
+*/.env.*.local
+!**/.env.example
+
+# ----------------------- Node / Next.js (frontend) --------
+node_modules/
+.next/
+out/
+build/
+dist/

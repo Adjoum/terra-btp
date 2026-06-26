@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-bone font-sans antialiased;
+  overflow-x: hidden;
+}
+
+/* Curseur custom : on masque le natif sur les écrans fins (souris).
+   On le garde sur tactile via le media query. */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background: rgba(234, 88, 12, 0.85);
+  color: #0b0d10;
+}
+
+@layer components {
+  .blueprint-bg {
+    background-image: theme("backgroundImage.blueprint-grid");
+    background-size: 44px 44px;
+  }
+
+  .gradient-text {
+    @apply bg-terra-gradient bg-clip-text text-transparent;
+  }
+
+  /* Annotation cotée type plan (mono + tirets cyan) */
+  .annotation {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-blueprint/80;
+  }
+
+  .glass {
+    background: rgba(23, 27, 33, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(154, 163, 173, 0.14);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 24px 60px -28px rgba(234, 88, 12, 0.5);
+  }
+
+  .btn-terra {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full
+      bg-terra-gradient px-7 py-3.5 font-semibold text-ink
+      transition-transform duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border
+      border-concrete/30 px-7 py-3.5 font-semibold text-bone
+      transition-colors duration-200 hover:border-amber-glow hover:text-amber-soft;
+  }
+}
+
+/* Respect des préférences d'animation réduite */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f242b;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
